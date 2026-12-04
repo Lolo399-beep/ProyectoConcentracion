@@ -8,12 +8,96 @@ html, body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  /* Color base oscuro azulado/grisáceo igual al fondo de la imagen */
-  background-color: #0d161e; 
+  background-color: #0d161e;
 }
 
 canvas {
   display: block;
   width: 100vw;
   height: 100vh;
+  /* Valor inicial del brillo controlado por JS */
+  filter: brightness(1);
+  transition: filter 0.1s ease-out;
+}
+
+/* Contenedor de la barra gris transparente abajo a la izquierda */
+.brightness-control {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 30px;
+  background: rgba(140, 145, 150, 0.16);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(200, 205, 210, 0.15);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.brightness-control:hover {
+  background: rgba(155, 160, 165, 0.24);
+  border-color: rgba(215, 220, 225, 0.28);
+}
+
+/* Icono del sol gris y transparente */
+.sun-icon {
+  width: 24px;
+  height: 24px;
+  color: rgba(210, 215, 220, 0.55);
+  flex-shrink: 0;
+  transition: color 0.3s ease;
+}
+
+.brightness-control:hover .sun-icon {
+  color: rgba(225, 230, 235, 0.8);
+}
+
+/* Estilo personalizado de la barra deslizante */
+#brightnessSlider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 115px;
+  height: 5px;
+  border-radius: 5px;
+  background: rgba(190, 195, 200, 0.25);
+  outline: none;
+  cursor: pointer;
+}
+
+/* Bolita del deslizador (Chrome, Safari, Edge) */
+#brightnessSlider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: rgba(215, 220, 225, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+#brightnessSlider::-webkit-slider-thumb:hover {
+  background: rgba(235, 240, 245, 0.9);
+  transform: scale(1.12);
+}
+
+/* Bolita del deslizador (Firefox) */
+#brightnessSlider::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: rgba(215, 220, 225, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+#brightnessSlider::-moz-range-thumb:hover {
+  background: rgba(235, 240, 245, 0.9);
+  transform: scale(1.12);
 }
