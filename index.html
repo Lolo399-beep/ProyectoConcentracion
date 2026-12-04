@@ -8,6 +8,29 @@
 </head>
 <body>
   <canvas id="bokehCanvas"></canvas>
+
+  <!-- Control de brillo inferior izquierdo -->
+  <div class="brightness-control">
+    <!-- SVG replicando exactamente el icono del sol enviado -->
+    <svg class="sun-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round">
+      <circle cx="50" cy="50" r="21" />
+      <!-- 12 rayos alternando largos (cada 30°) y cortos -->
+      <line x1="50" y1="12" x2="50" y2="22" />
+      <line x1="69" y1="17.1" x2="65.5" y2="23.2" />
+      <line x1="82.9" y1="31" x2="74.2" y2="36" />
+      <line x1="88" y1="50" x2="81" y2="50" />
+      <line x1="82.9" y1="69" x2="74.2" y2="64" />
+      <line x1="69" y1="82.9" x2="65.5" y2="76.8" />
+      <line x1="50" y1="88" x2="50" y2="78" />
+      <line x1="31" y1="82.9" x2="34.5" y2="76.8" />
+      <line x1="17.1" y1="69" x2="25.8" y2="64" />
+      <line x1="12" y1="50" x2="19" y2="50" />
+      <line x1="17.1" y1="31" x2="25.8" y2="36" />
+      <line x1="31" y1="17.1" x2="34.5" y2="23.2" />
+    </svg>
+    <input type="range" id="brightnessSlider" min="0.2" max="1.6" step="0.05" value="1" aria-label="Regular brillo">
+  </div>
+
   <script src="main.js"></script>
 </body>
 </html>
