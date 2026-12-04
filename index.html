@@ -8,6 +8,7 @@
 </head>
 <body>
   <canvas id="bokehCanvas"></canvas>
+  <div id="brightnessOverlay"></div>
 
   <!-- Control de brillo abajo a la izquierda -->
   <div class="brightness-control">
@@ -26,7 +27,7 @@
       <line x1="17.1" y1="31" x2="25.8" y2="36" />
       <line x1="31" y1="17.1" x2="34.5" y2="23.2" />
     </svg>
-    <input type="range" id="brightnessSlider" min="0.2" max="1.6" step="0.05" value="1" aria-label="Regular brillo">
+    <input type="range" id="brightnessSlider" min="0" max="2" step="0.05" value="1" aria-label="Regular brillo">
   </div>
 
   <script src="main.js"></script>
