@@ -3,31 +3,66 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Animación Bokeh Cálido</title>
+  <title>Fondos Ambientales Cálidos</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <canvas id="bokehCanvas"></canvas>
   <div id="brightnessOverlay"></div>
 
-  <!-- Control de brillo abajo a la izquierda -->
-  <div class="brightness-control">
-    <svg class="sun-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round">
-      <circle cx="50" cy="50" r="21" />
-      <line x1="50" y1="12" x2="50" y2="22" />
-      <line x1="69" y1="17.1" x2="65.5" y2="23.2" />
-      <line x1="82.9" y1="31" x2="74.2" y2="36" />
-      <line x1="88" y1="50" x2="81" y2="50" />
-      <line x1="82.9" y1="69" x2="74.2" y2="64" />
-      <line x1="69" y1="82.9" x2="65.5" y2="76.8" />
-      <line x1="50" y1="88" x2="50" y2="78" />
-      <line x1="31" y1="82.9" x2="34.5" y2="76.8" />
-      <line x1="17.1" y1="69" x2="25.8" y2="64" />
-      <line x1="12" y1="50" x2="19" y2="50" />
-      <line x1="17.1" y1="31" x2="25.8" y2="36" />
-      <line x1="31" y1="17.1" x2="34.5" y2="23.2" />
-    </svg>
-    <input type="range" id="brightnessSlider" min="0" max="2" step="0.05" value="1" aria-label="Regular brillo">
+  <!-- Controles inferiores izquierdos -->
+  <div class="controls-wrapper">
+    <!-- Barra de brillo -->
+    <div class="brightness-control">
+      <svg class="sun-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round">
+        <circle cx="50" cy="50" r="21" />
+        <line x1="50" y1="12" x2="50" y2="22" />
+        <line x1="69" y1="17.1" x2="65.5" y2="23.2" />
+        <line x1="82.9" y1="31" x2="74.2" y2="36" />
+        <line x1="88" y1="50" x2="81" y2="50" />
+        <line x1="82.9" y1="69" x2="74.2" y2="64" />
+        <line x1="69" y1="82.9" x2="65.5" y2="76.8" />
+        <line x1="50" y1="88" x2="50" y2="78" />
+        <line x1="31" y1="82.9" x2="34.5" y2="76.8" />
+        <line x1="17.1" y1="69" x2="25.8" y2="64" />
+        <line x1="12" y1="50" x2="19" y2="50" />
+        <line x1="17.1" y1="31" x2="25.8" y2="36" />
+        <line x1="31" y1="17.1" x2="34.5" y2="23.2" />
+      </svg>
+      <input type="range" id="brightnessSlider" min="0" max="2" step="0.05" value="1" aria-label="Regular brillo">
+    </div>
+
+    <!-- Botón de caballete minimalista + menú desplegable de fondos -->
+    <div class="bg-selector-container">
+      <button id="bgMenuBtn" class="icon-btn" aria-label="Cambiar estilo de fondo" title="Estilos de fondo">
+        <!-- SVG del caballete con cuadro de paisaje enviado -->
+        <svg class="easel-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Soporte superior del caballete -->
+          <rect x="46" y="10" width="8" height="8" rx="1.5" />
+          <!-- Marco del lienzo -->
+          <rect x="20" y="18" width="60" height="44" rx="2" />
+          <!-- Sol en el cuadro -->
+          <circle cx="38" cy="31" r="5" />
+          <!-- Montañas en el cuadro -->
+          <polyline points="20,51 35,38 47,49" />
+          <polyline points="42,45 58,31 80,51" />
+          <!-- Repisa horizontal inferior -->
+          <rect x="16" y="62" width="68" height="7" rx="2" />
+          <!-- Patas del caballete -->
+          <line x1="33" y1="69" x2="24" y2="88" />
+          <line x1="50" y1="69" x2="50" y2="88" />
+          <line x1="67" y1="69" x2="76" y2="88" />
+        </svg>
+      </button>
+
+      <div id="bgDropdown" class="bg-dropdown">
+        <button class="bg-option active" data-bg="bokeh">Bokeh</button>
+        <button class="bg-option" data-bg="mesh">Mesh Gradients</button>
+        <button class="bg-option" data-bg="watercolor">Watercolor Washes</button>
+        <button class="bg-option" data-bg="glass">Frosted &amp; Ribbed Glass</button>
+        <button class="bg-option" data-bg="clay">Claymorphism</button>
+      </div>
+    </div>
   </div>
 
   <script src="main.js"></script>
