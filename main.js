@@ -1,11 +1,34 @@
 const canvas = document.getElementById('bokehCanvas');
 const ctx = canvas.getContext('2d');
 const brightnessSlider = document.getElementById('brightnessSlider');
+const brightnessOverlay = document.getElementById('brightnessOverlay');
+
+function updateBrightness(val) {
+  const value = parseFloat(val); // Va de 0 a 2 (1 es el punto neutro)
+
+  // Aplica filtro directo y además ajusta la capa para garantizar un cambio claro
+  canvas.style.filter = `brightness(${value})`;
+
+  if (!brightnessOverlay) return;
+
+  if (value < 1) {
+    // Oscurecer: si value es 0, opacidad negra 0.9; si es 1, opacidad 0
+    const darkness = (1 - value) * 0.9;
+    brightnessOverlay.style.backgroundColor = `rgba(0, 0, 0, ${darkness})`;
+    brightnessOverlay.style.mixBlendMode = 'normal';
+  } else {
+    // Iluminar: si value es 2, añade luz cálida/blanca suave
+    const lightness = (value - 1) * 0.45;
+    brightnessOverlay.style.backgroundColor = `rgba(255, 240, 210, ${lightness})`;
+    brightnessOverlay.style.mixBlendMode = 'screen';
+  }
+}
 
 if (brightnessSlider) {
   brightnessSlider.addEventListener('input', (e) => {
-    canvas.style.filter = `brightness(${e.target.value})`;
+    updateBrightness(e.target.value);
   });
+  updateBrightness(brightnessSlider.value);
 }
 
 let width, height;
