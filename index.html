@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Animación Bokeh Cálido</title>
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <canvas id="bokehCanvas"></canvas>
 
-  <!-- Control minimalista igual al boceto: solo el sol y la barra delgada -->
+  <!-- Control de brillo abajo a la izquierda -->
   <div class="brightness-control">
-    <svg class="sun-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
+    <svg class="sun-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round">
       <circle cx="50" cy="50" r="21" />
       <line x1="50" y1="12" x2="50" y2="22" />
       <line x1="69" y1="17.1" x2="65.5" y2="23.2" />
@@ -29,6 +29,6 @@
     <input type="range" id="brightnessSlider" min="0.2" max="1.6" step="0.05" value="1" aria-label="Regular brillo">
   </div>
 
-  <script src="./main.js"></script>
+  <script src="main.js"></script>
 </body>
 </html>
