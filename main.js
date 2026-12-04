@@ -2,9 +2,11 @@ const canvas = document.getElementById('bokehCanvas');
 const ctx = canvas.getContext('2d');
 const brightnessSlider = document.getElementById('brightnessSlider');
 
-brightnessSlider.addEventListener('input', (e) => {
-  canvas.style.filter = `brightness(${e.target.value})`;
-});
+if (brightnessSlider) {
+  brightnessSlider.addEventListener('input', (e) => {
+    canvas.style.filter = `brightness(${e.target.value})`;
+  });
+}
 
 let width, height;
 let particles = [];
